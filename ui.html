@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Exporting Variables...</h3>
+<script>
+  window.onmessage = (event) => {
+    const msg = event.data.pluginMessage;
+    if (msg.type === "export") {
+      const blob = new Blob([msg.data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "variables.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  };
+</script>
+</body>
+</html>
